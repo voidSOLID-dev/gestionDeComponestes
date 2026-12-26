@@ -1,0 +1,28 @@
+Log de comandos equivalentes a tdd-crear-proyecto.sh (gestionDeComponestes)
+
+1. sudo pacman -Syu --needed base-devel gcc clang cmake ninja gdb lldb catch2 gcovr git github-cli kate
+   Instala o verifica el entorno TDD en Arch, sin reinstalar lo que ya esta.
+2. gh auth status   (y gh auth login si no hay sesion)
+   Comprueba la sesion de GitHub antes de crear nada; tambien se
+   comprueba que el nombre este libre en GitHub y se descarga la
+   licencia GPL-2.0, para no dejar un proyecto a medias si algo falla.
+3. mkdir -p ~/Code/gestionDeComponestes/src ~/Code/gestionDeComponestes/tests
+   Crea el proyecto en Code, con fuentes y pruebas separadas.
+4. Crear CMakeLists.txt, src/saludo/saludo.h, src/saludo/saludo.cpp,
+   src/saludo/saludo_test.cpp, src/main.cpp, .gitignore, README.md, .kateproject,
+   .kateproject.build, LICENSE y log-comandos.txt
+   El hola mundo, su prueba Catch2, la documentacion, Kate,
+   la licencia GPL-2.0 y este log.
+5. cmake -S . -B build -G Ninja
+   Configura el proyecto: fuentes aqui, compilacion en build/, Ninja.
+6. cmake --build build
+   Compila solo lo que cambio.
+7. ctest --test-dir build --output-on-failure
+   Corre las pruebas y muestra el detalle solo si alguna falla.
+8. ./build/gestionDeComponestes
+   Ejecuta el programa.
+9. git init -b main && git add -A && git commit -m "Hola mundo con su prueba (C++23, Catch2)"
+   Crea el repositorio local con el primer commit.
+10. gh repo create gestionDeComponestes --public --source=. --push
+   Crea el repositorio en GitHub y hace el primer push
+   (--private si elegiste privado).

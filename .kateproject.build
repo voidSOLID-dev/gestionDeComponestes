@@ -1,0 +1,27 @@
+{
+    "target_sets": [
+        {
+            "cmake_config": "",
+            "directory": ".",
+            "loaded_via_cmake": false,
+            "name": "gestionDeComponestes",
+            "targets": [
+                {
+                    "build_cmd": "cmake -S . -B build -G Ninja && cmake --build build",
+                    "name": "Compilar",
+                    "run_cmd": "./build/gestionDeComponestes"
+                },
+                {
+                    "build_cmd": "cmake --build build && ctest --test-dir build --output-on-failure",
+                    "name": "Pruebas",
+                    "run_cmd": "ctest --test-dir build --output-on-failure"
+                },
+                {
+                    "build_cmd": "cmake --build build",
+                    "name": "Ejecutar",
+                    "run_cmd": "./build/gestionDeComponestes"
+                }
+            ]
+        }
+    ]
+}
